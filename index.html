@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Aim Trainer</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Menu Overlay -->
+        <div id="menu" class="overlay">
+            <div class="menu-content">
+                <h1>AIM TRAINER</h1>
+                <p class="subtitle">Sharpen your reflexes and precision</p>
+                
+                <div class="mode-select">
+                    <button class="mode-btn active" data-mode="gridshot">Gridshot</button>
+                    <button class="mode-btn" data-mode="microslot">Micro Shot</button>
+                    <button class="mode-btn" data-mode="tracking">Tracking</button>
+                </div>
+
+                <button id="start-btn" class="primary-btn">START TRAINING</button>
+            </div>
+        </div>
+
+        <!-- HUD -->
+        <div id="hud" class="hidden">
+            <div class="hud-item">
+                <span class="hud-label">Score</span>
+                <span id="hud-score" class="hud-value">0</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">Time</span>
+                <span id="hud-time" class="hud-value">30</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">Accuracy</span>
+                <span id="hud-accuracy" class="hud-value">100%</span>
+            </div>
+        </div>
+
+        <!-- Game Arena -->
+        <div id="arena">
+            <!-- Dynamic targets will be injected here -->
+        </div>
+
+        <!-- Game Over Overlay -->
+        <div id="gameover" class="overlay hidden">
+            <div class="menu-content">
+                <h2>Training Complete</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-label">Final Score</span>
+                        <span id="final-score" class="stat-val">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Accuracy</span>
+                        <span id="final-accuracy" class="stat-val">0%</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Avg Hit Time</span>
+                        <span id="final-speed" class="stat-val">0ms</span>
+                    </div>
+                </div>
+                <button id="restart-btn" class="primary-btn">PLAY AGAIN</button>
+                <button id="menu-btn" class="secondary-btn">MAIN MENU</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
