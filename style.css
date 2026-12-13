@@ -1,0 +1,231 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #0f1015;
+    color: #ffffff;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+}
+
+#app {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    cursor: crosshair;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 16, 21, 0.95);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    transition: opacity 0.3s ease;
+}
+
+.overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.menu-content {
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+    padding: 40px;
+    background: #171922;
+    border-radius: 16px;
+    border: 1px solid #2a2e3d;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #00ffcc;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 25px;
+    color: #fff;
+}
+
+.subtitle {
+    color: #8b9bb4;
+    font-size: 0.95rem;
+    margin-bottom: 30px;
+}
+
+.mode-select {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.mode-btn {
+    flex: 1;
+    padding: 12px;
+    background: #202433;
+    border: 1px solid #2a2e3d;
+    color: #8b9bb4;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.mode-btn:hover {
+    border-color: #00ffcc;
+    color: #fff;
+}
+
+.mode-btn.active {
+    background: #00ffcc;
+    color: #0f1015;
+    border-color: #00ffcc;
+}
+
+.primary-btn {
+    width: 100%;
+    padding: 16px;
+    background: #00ffcc;
+    color: #0f1015;
+    border: none;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.2s;
+    box-shadow: 0 4px 20px rgba(0,255,204,0.3);
+}
+
+.primary-btn:hover {
+    background: #00e6b8;
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    width: 100%;
+    padding: 14px;
+    background: transparent;
+    color: #8b9bb4;
+    border: 1px solid #2a2e3d;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.2s;
+}
+
+.secondary-btn:hover {
+    color: #fff;
+    border-color: #8b9bb4;
+}
+
+#hud {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 40px;
+    z-index: 5;
+    background: rgba(23, 25, 34, 0.8);
+    padding: 12px 30px;
+    border-radius: 30px;
+    border: 1px solid #2a2e3d;
+    backdrop-filter: blur(5px);
+}
+
+#hud.hidden {
+    display: none;
+}
+
+.hud-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hud-label {
+    font-size: 0.75rem;
+    color: #8b9bb4;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.hud-value {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #00ffcc;
+}
+
+#arena {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.target {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ff3366 0%, #cc0033 100%);
+    border: 3px solid #fff;
+    cursor: crosshair;
+    transform: translate(-50%, -50%) scale(0);
+    animation: popIn 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    box-shadow: 0 0 15px rgba(255, 51, 102, 0.5);
+}
+
+.target.tracking-target {
+    background: radial-gradient(circle, #00ffcc 0%, #00b386 100%);
+    box-shadow: 0 0 20px rgba(0, 255, 204, 0.6);
+    animation: none;
+    transform: translate(-50%, -50%);
+}
+
+@keyframes popIn {
+    to {
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: #202433;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #2a2e3d;
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.7rem;
+    color: #8b9bb4;
+    margin-bottom: 5px;
+}
